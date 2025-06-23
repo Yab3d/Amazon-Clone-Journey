@@ -1,5 +1,6 @@
 import { cart, addtocart } from "../data/cart.js";
 import { products } from "../data/products.js";
+import { formatcurrency } from "./utils/many.js";
 let productsHTML = "";
 products.forEach((product) => {
   productsHTML += `
@@ -9,7 +10,7 @@ products.forEach((product) => {
           class="product-image"
           src="${product.image}"
         />
-      </div>
+      </div> 
 
       <div class="product-name limit-text-to-2-lines">
        ${product.name}
@@ -24,7 +25,7 @@ products.forEach((product) => {
         }</div>
       </div>
 
-      <div class="product-price">${(product.pricecents / 100).toFixed(2)}</div>
+      <div class="product-price">$${formatcurrency(product.pricecents)}</div>
 
       <div class="product-quantity-container">
         <select>
