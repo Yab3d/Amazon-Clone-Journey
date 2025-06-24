@@ -47,3 +47,14 @@ export function removefromcart(productId) {
   cart = newcart;
   savetostorage();
 }
+export function updatedeliveryoption(productId, deliveryoptionId) {
+  let matchingitem;
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      matchingitem = cartItem;
+    }
+  });
+
+  matchingitem.deliveryoptionId = deliveryoptionId;
+  savetostorage();
+}

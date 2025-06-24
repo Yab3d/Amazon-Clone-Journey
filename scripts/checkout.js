@@ -1,4 +1,4 @@
-import { cart, removefromcart } from "../data/cart.js";
+import { cart, removefromcart, updatedeliveryoption } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatcurrency } from "./utils/many.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
@@ -21,13 +21,20 @@ cart.forEach((cartItem) => {
       deliveryoption = option;
     }
   });
+
+  // Fallback if no delivery option found
+  if (!deliveryoption) {
+    // Use a default delivery option (e.g., the first one)
+    deliveryoption = deliveryoptions[0];
+  }
+
   const today = dayjs();
   const deliverydate = today.add(deliveryoption.deliverydays, "days");
   const datestring = deliverydate.format("dddd, MMMM D");
   cartsummaryHTML += ` <div class="cart-item-container js-cart-item-container-${
     matchingproduct.id
   }">
-            <div class="delivery-date">Delivery date:${datestring}</div>
+            <div class="delivery-date js-delivery-option">Delivery date:${datestring}</div>
 
             <div class="cart-item-details-grid">
               <img
@@ -73,18 +80,24 @@ function deliveryoptionsHTML(matchingproduct, cartItem) {
     const today = dayjs();
     const deliverydate = today.add(deliveryoption.deliverydays, "days");
     const datestring = deliverydate.format("dddd, MMMM D");
+
     const pricestring =
       deliveryoption.pricecents === 0
         ? "free"
         : `$${formatcurrency(deliveryoption.pricecents)} - `;
+
     const ischecked = deliveryoption.id === cartItem.deliveryoptionId;
 
     html += `
-      <div class="delivery-option">
+      <div class="delivery-option js-delivery-option"
+        data-product-id="${matchingproduct.id}"
+        data-delivery-option-id="${deliveryoption.id}">
         <input
-          type="radio" ${ischecked ? "checked" : ""}
+          type="radio"
           class="delivery-option-input"
           name="delivery-option-${matchingproduct.id}"
+          value="${deliveryoption.id}"
+          ${ischecked ? "checked" : ""}
         />
         <div>
           <div class="delivery-option-date">${datestring}</div>
@@ -105,5 +118,12 @@ document.querySelectorAll(".js-delete-link").forEach((link) => {
     );
     console.log(container);
     container.remove();
+  });
+});
+document.querySelectorAll(".js-delivery-option").forEach((element) => {
+  element.addEventListener("click", () => {
+    const productId = element.dataset.productId;
+    const deliveryoptionId = element.dataset.deliveryOptionId;
+    updatedeliveryoption(productId, deliveryoptionId);
   });
 });
