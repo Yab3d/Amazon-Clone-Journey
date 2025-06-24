@@ -3,37 +3,38 @@ import { products } from "../data/products.js";
 import { formatcurrency } from "./utils/many.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryoptions } from "./deliveryoptions.js";
-let cartsummaryHTML = "";
+function renderordersummer() {
+  let cartsummaryHTML = "";
 
-cart.forEach((cartItem) => {
-  const productId = cartItem.productId;
+  cart.forEach((cartItem) => {
+    const productId = cartItem.productId;
 
-  let matchingproduct;
-  products.forEach((product) => {
-    if (product.id === productId) {
-      matchingproduct = product;
+    let matchingproduct;
+    products.forEach((product) => {
+      if (product.id === productId) {
+        matchingproduct = product;
+      }
+    });
+    const deliveryoptionId = cartItem.deliveryoptionId;
+    let deliveryoption;
+    deliveryoptions.forEach((option) => {
+      if (option.id === deliveryoptionId) {
+        deliveryoption = option;
+      }
+    });
+
+    // Fallback if no delivery option found
+    if (!deliveryoption) {
+      // Use a default delivery option (e.g., the first one)
+      deliveryoption = deliveryoptions[0];
     }
-  });
-  const deliveryoptionId = cartItem.deliveryoptionId;
-  let deliveryoption;
-  deliveryoptions.forEach((option) => {
-    if (option.id === deliveryoptionId) {
-      deliveryoption = option;
-    }
-  });
 
-  // Fallback if no delivery option found
-  if (!deliveryoption) {
-    // Use a default delivery option (e.g., the first one)
-    deliveryoption = deliveryoptions[0];
-  }
-
-  const today = dayjs();
-  const deliverydate = today.add(deliveryoption.deliverydays, "days");
-  const datestring = deliverydate.format("dddd, MMMM D");
-  cartsummaryHTML += ` <div class="cart-item-container js-cart-item-container-${
-    matchingproduct.id
-  }">
+    const today = dayjs();
+    const deliverydate = today.add(deliveryoption.deliverydays, "days");
+    const datestring = deliverydate.format("dddd, MMMM D");
+    cartsummaryHTML += ` <div class="cart-item-container js-cart-item-container-${
+      matchingproduct.id
+    }">
             <div class="delivery-date js-delivery-option">Delivery date:${datestring}</div>
 
             <div class="cart-item-details-grid">
@@ -73,22 +74,22 @@ cart.forEach((cartItem) => {
               </div>
             </div>
           </div>`;
-});
-function deliveryoptionsHTML(matchingproduct, cartItem) {
-  let html = "";
-  deliveryoptions.forEach((deliveryoption) => {
-    const today = dayjs();
-    const deliverydate = today.add(deliveryoption.deliverydays, "days");
-    const datestring = deliverydate.format("dddd, MMMM D");
+  });
+  function deliveryoptionsHTML(matchingproduct, cartItem) {
+    let html = "";
+    deliveryoptions.forEach((deliveryoption) => {
+      const today = dayjs();
+      const deliverydate = today.add(deliveryoption.deliverydays, "days");
+      const datestring = deliverydate.format("dddd, MMMM D");
 
-    const pricestring =
-      deliveryoption.pricecents === 0
-        ? "free"
-        : `$${formatcurrency(deliveryoption.pricecents)} - `;
+      const pricestring =
+        deliveryoption.pricecents === 0
+          ? "free"
+          : `$${formatcurrency(deliveryoption.pricecents)} - `;
 
-    const ischecked = deliveryoption.id === cartItem.deliveryoptionId;
+      const ischecked = deliveryoption.id === cartItem.deliveryoptionId;
 
-    html += `
+      html += `
       <div class="delivery-option js-delivery-option"
         data-product-id="${matchingproduct.id}"
         data-delivery-option-id="${deliveryoption.id}">
@@ -104,26 +105,30 @@ function deliveryoptionsHTML(matchingproduct, cartItem) {
           <div class="delivery-option-price">${pricestring}</div>
         </div>
       </div>`;
+    });
+    return html;
+  }
+
+  document.querySelector(".js-order-summary").innerHTML = cartsummaryHTML;
+  document.querySelectorAll(".js-delete-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      const productId = link.dataset.productId;
+      removefromcart(productId);
+      const container = document.querySelector(
+        `.js-cart-item-container-${productId}`
+      );
+      console.log(container);
+      container.remove();
+    });
   });
-  return html;
+  document.querySelectorAll(".js-delivery-option").forEach((element) => {
+    element.addEventListener("click", () => {
+      const productId = element.dataset.productId;
+      const deliveryoptionId = element.dataset.deliveryOptionId;
+      updatedeliveryoption(productId, deliveryoptionId);
+      renderordersummer();
+    });
+  });
 }
 
-document.querySelector(".js-order-summary").innerHTML = cartsummaryHTML;
-document.querySelectorAll(".js-delete-link").forEach((link) => {
-  link.addEventListener("click", () => {
-    const productId = link.dataset.productId;
-    removefromcart(productId);
-    const container = document.querySelector(
-      `.js-cart-item-container-${productId}`
-    );
-    console.log(container);
-    container.remove();
-  });
-});
-document.querySelectorAll(".js-delivery-option").forEach((element) => {
-  element.addEventListener("click", () => {
-    const productId = element.dataset.productId;
-    const deliveryoptionId = element.dataset.deliveryOptionId;
-    updatedeliveryoption(productId, deliveryoptionId);
-  });
-});
+renderordersummer();
