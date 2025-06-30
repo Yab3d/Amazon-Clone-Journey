@@ -3,7 +3,7 @@ import { products, grtproduct } from "../../data/products.js";
 import { formatcurrency } from "../utils/many.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryoptions, getdelivery } from "../deliveryoptions.js";
-
+import { renderpaymetnfunction } from "./paymentsummary.js";
 export function renderordersummer() {
   let cartsummaryHTML = "";
 
@@ -111,6 +111,7 @@ export function renderordersummer() {
       );
       console.log(container);
       container.remove();
+      renderpaymetnfunction();
     });
   });
   document.querySelectorAll(".js-delivery-option").forEach((element) => {
@@ -119,6 +120,7 @@ export function renderordersummer() {
       const deliveryoptionId = element.dataset.deliveryOptionId;
       updatedeliveryoption(productId, deliveryoptionId);
       renderordersummer();
+      renderpaymetnfunction();
     });
   });
 }
