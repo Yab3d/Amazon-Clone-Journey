@@ -1,4 +1,8 @@
-export let cart = JSON.parse(localStorage.getItem("cart"));
+export let cart;
+lodefromstorage();
+export function lodefromstorage(){
+
+  cart = JSON.parse(localStorage.getItem("cart"));
 if (!cart) {
   cart = [
     ({
@@ -12,6 +16,7 @@ if (!cart) {
       deliveryoptionId: "2",
     }),
   ];
+}
 }
 
 function savetostorage() {

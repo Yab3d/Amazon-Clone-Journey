@@ -1,4 +1,4 @@
-import { formatcurrency } from "../scripts/utils/many.js";
+import { formatcurrency } from "../../scripts/utils/many.js";
 
 describe('test suite : format currency', ()=>{
     it('converts cents into dollars',()=>{
