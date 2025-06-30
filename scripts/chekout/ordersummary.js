@@ -1,27 +1,19 @@
 import { cart, removefromcart, updatedeliveryoption } from "../../data/cart.js";
-import { products } from "../../data/products.js";
+import { products, grtproduct } from "../../data/products.js";
 import { formatcurrency } from "../utils/many.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
-import { deliveryoptions } from "../../deliveryoptions.js";
+import { deliveryoptions, getdelivery } from "../deliveryoptions.js";
+
 export function renderordersummer() {
   let cartsummaryHTML = "";
 
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
 
-    let matchingproduct;
-    products.forEach((product) => {
-      if (product.id === productId) {
-        matchingproduct = product;
-      }
-    });
+    let matchingproduct = grtproduct(productId);
+
     const deliveryoptionId = cartItem.deliveryoptionId;
-    let deliveryoption;
-    deliveryoptions.forEach((option) => {
-      if (option.id === deliveryoptionId) {
-        deliveryoption = option;
-      }
-    });
+    const deliveryoption = getdelivery(deliveryoptionId);
 
     // Fallback if no delivery option found
     if (!deliveryoption) {

@@ -1,6 +1,6 @@
-import { cart, addtocart } from "../data/cart.js";
-import { products } from "../data/products.js";
-import { formatcurrency } from "./utils/many.js";
+import { cart, addtocart } from "../../data/cart.js";
+import { products } from "../../data/products.js";
+import { formatcurrency } from "./many.js";
 let productsHTML = "";
 products.forEach((product) => {
   productsHTML += `

@@ -49,12 +49,17 @@ export function removefromcart(productId) {
 }
 export function updatedeliveryoption(productId, deliveryoptionId) {
   let matchingitem;
+
   cart.forEach((cartItem) => {
     if (productId === cartItem.productId) {
       matchingitem = cartItem;
     }
   });
 
-  matchingitem.deliveryoptionId = deliveryoptionId;
-  savetostorage();
+  if (matchingitem) {
+    matchingitem.deliveryoptionId = deliveryoptionId;
+    savetostorage();
+  } else {
+    console.warn(`No cart item found for productId: ${productId}`);
+  }
 }
