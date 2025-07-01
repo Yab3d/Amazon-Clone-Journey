@@ -24,7 +24,8 @@ export function renderordersummer() {
     const today = dayjs();
     const deliverydate = today.add(deliveryoption.deliverydays, "days");
     const datestring = deliverydate.format("dddd, MMMM D");
-    cartsummaryHTML += ` <div class="cart-item-container js-cart-item-container-${
+    cartsummaryHTML += ` <div class="cart-item-container
+    js-cart-item-container js-cart-item-container-${
       matchingproduct.id
     }">
             <div class="delivery-date js-delivery-option">Delivery date:${datestring}</div>
@@ -42,14 +43,14 @@ export function renderordersummer() {
                 <div class="product-price">$${formatcurrency(
                   matchingproduct.priceCents
                 )}</div>
-                <div class="product-quantity"> 
+                <div class="product-quantity js-product-quantity-${matchingproduct.id}"> 
                   <span> Quantity: <span class="quantity-label">${
                     cartItem.quantity
                   }</span> </span>
                   <span class="update-quantity-link link-primary">
                     Update
                   </span>
-                  <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${
+                  <span class="delete-quantity-link link-primary js-delete-link js-delete-link-${matchingproduct.id}" data-product-id="${
                     matchingproduct.id
                   }">
                     Delete
@@ -124,3 +125,4 @@ export function renderordersummer() {
     });
   });
 }
+
