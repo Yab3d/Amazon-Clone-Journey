@@ -40,12 +40,10 @@ export function renderordersummer() {
                 <div class="product-name">
                   ${matchingproduct.name}
                 </div>
-                <div class="product-price">$${formatcurrency(
-                  matchingproduct.priceCents
-                )}</div>
+                <div class="product-price">${matchingproduct.getprice()}</div>
                 <div class="product-quantity js-product-quantity-${matchingproduct.id}"> 
                   <span> Quantity: <span class="quantity-label">${
-                    cartItem.quantity
+                    cartItem.quantity 
                   }</span> </span>
                   <span class="update-quantity-link link-primary">
                     Update

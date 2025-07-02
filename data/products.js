@@ -1,3 +1,4 @@
+import { formatcurrency } from "../scripts/utils/many.js";
 export function grtproduct(productId) {
   let matchingproduct;
   products.forEach((product) => {
@@ -7,6 +8,34 @@ export function grtproduct(productId) {
   });
   return matchingproduct;
 }
+class Product {
+  id;
+  image; 
+  name;
+  rating;
+  priceCents;
+
+  constructor(productdetails){
+    this.id = productdetails.id;
+    this.image=productdetails.image;
+    this.name=productdetails.name;
+    this.rating=productdetails.rating;
+    this.priceCents=productdetails.priceCents;
+
+  }
+
+  getstarsurl(){
+   return  `images/ratings/rating-${
+          this.rating.stars * 10
+        }.png`; 
+
+  }
+  getprice(){
+    return `$${formatcurrency(this.priceCents)}`;
+  }
+}
+
+
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -478,4 +507,7 @@ export const products = [
     priceCents: 2400,
     keywords: ["sweaters", "hoodies", "apparel", "mens"],
   },
-];
+].map((productdetails)=>{
+ return  new Product(productdetails);
+
+});
