@@ -66,7 +66,7 @@ console.log(date.toLocaleTimeString());
 const object2={
   a:2,
   b:this.a
-}
+}  
 
 
 function logthid(){
