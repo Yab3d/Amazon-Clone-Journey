@@ -33,7 +33,31 @@ class Product {
   getprice(){
     return `$${formatcurrency(this.priceCents)}`;
   }
+
+  extrainfohtml(){
+return ``;
 }
+}
+class clothing extends Product{
+sizeChartLink;
+
+
+constructor(productdetails){
+  super(productdetails);
+  this.sizeChartLink = productdetails.sizeChartLink;
+
+}
+extrainfohtml(){
+return `
+
+<a href="${this.sizeChartLink}" target="_blank">size chart</a>
+
+`;
+}
+
+
+}
+
 
 
 export const products = [
@@ -507,7 +531,11 @@ export const products = [
     priceCents: 2400,
     keywords: ["sweaters", "hoodies", "apparel", "mens"],
   },
-].map((productdetails)=>{
+].map((productdetails)=>{ 
+  if(productdetails.type === 'clothing'){
+    return new clothing(productdetails);
+
+  }
  return  new Product(productdetails);
 
-});
+}); 
