@@ -68,3 +68,16 @@ export function updatedeliveryoption(productId, deliveryoptionId) {
     console.warn(`No cart item found for productId: ${productId}`);
   }
 }
+
+
+export function loadcart(fun){
+ const xhr= new XMLHttpRequest();
+ xhr.addEventListener('load',()=>{
+console.log(xhr.response);
+
+console.log('load products');
+fun();
+ });
+ xhr.open('GET','https://supersimplebackend.dev/cart');
+ xhr.send();
+}
