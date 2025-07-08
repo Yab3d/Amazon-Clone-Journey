@@ -34,6 +34,10 @@ class Product {
     return `$${formatcurrency(this.priceCents)}`;
   }
 
+
+
+
+
   extrainfohtml(){
 return ``;
 }
@@ -79,7 +83,34 @@ const object3 ={
   method:()=>{
     console.log(this);
   }
-}*/
+}
+ */
+
+export let products = [];
+
+export function loadproducts(fun){
+ const xhr= new XMLHttpRequest();
+ xhr.addEventListener('load',()=>{
+
+  products = JSON.parse(xhr.response).map((productdetails)=>{ 
+  if(productdetails.type === 'clothing'){
+    return new clothing(productdetails);
+
+  }
+ return  new Product(productdetails);
+
+});
+
+
+console.log('load products');
+fun();
+ });
+ xhr.open('GET','https://supersimplebackend.dev/products');
+ xhr.send();
+}
+
+/*
+
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -558,4 +589,4 @@ export const products = [
   }
  return  new Product(productdetails);
 
-}); 
+}); */

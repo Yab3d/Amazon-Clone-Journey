@@ -1,6 +1,14 @@
 import { cart, addtocart } from "../../data/cart.js";
-import { products } from "../../data/products.js";
+import { products,loadproducts } from "../../data/products.js";
 import { formatcurrency } from "./many.js";
+
+loadproducts(renderproductgrid);
+
+
+
+function renderproductgrid()
+
+{
 let productsHTML = "";
 products.forEach((product) => {
   productsHTML += `
@@ -74,4 +82,4 @@ document.querySelectorAll(".js-addtocart").forEach((button) => {
     addtocart(productId);
     updatecartqunatity();
   });
-});
+});}
