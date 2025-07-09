@@ -1,23 +1,19 @@
 import { renderordersummer } from "./chekout/ordersummary.js";
 import { renderpaymetnfunction } from "./chekout/paymentsummary.js";
-import { loadproducts } from "../data/products.js";
+import { loadproducts,loadprouctfetch } from "../data/products.js";
 import { loadcart } from "../data/cart.js";
 //'import '../data/cart-class.js';
 //import '../data/bakend-practice.js'
 
 
 Promise.all([
-    new Promise((resolve)=>{
-   loadproducts(()=>{
-    resolve('value 1'); 
-   });
-    
-}),
+  loadprouctfetch(),
 new Promise((resolve)=>{
              loadcart(()=>{
                 resolve();
              }); // ✅ spelling fixed
     })
+    
 
 
 

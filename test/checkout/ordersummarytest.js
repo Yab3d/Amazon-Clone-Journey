@@ -1,12 +1,14 @@
 import { renderordersummer } from "../../scripts/chekout/ordersummary.js";
 import { lodefromstorage, cart } from "../../data/cart.js";
-import { loadproducts } from "../../data/products.js";
+import { loadproducts,loadprouctfetch } from "../../data/products.js";
 
 describe('test suite: renderordersummary', () => {
   const productid1 = "e43638ce-6aa0-4b85-b27f-e1d07eb678c6";
   const productid2 = "15b6fc6f-327a-4ec4-896f-486349e85a3d";
    beforeAll((done)=>{
-    loadproducts(()=>{
+    loadprouctfetch().then(()=>{
+      done();
+    }); (()=>{
       done();
     });
    })
