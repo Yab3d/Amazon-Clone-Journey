@@ -5,7 +5,22 @@ import { loadcart } from "../data/cart.js";
 //'import '../data/cart-class.js';
 //import '../data/bakend-practice.js'
 
+async function loadpage(){
+   
 
+    await loadprouctfetch();
+  const value = await new Promise((resolve)=>{
+             loadcart(()=>{
+                resolve('value 3');
+             }); // ✅ spelling fixed
+    });
+    renderordersummer();
+    renderpaymetnfunction()
+    
+    
+}
+loadpage();
+/*
 Promise.all([
   loadprouctfetch(),
 new Promise((resolve)=>{
