@@ -6,14 +6,25 @@ import { loadcart } from "../data/cart.js";
 //import '../data/bakend-practice.js'
 
 async function loadpage(){
-   
-
-    await loadprouctfetch();
+   try{
+    //throw 'erroe 1';
+     await loadprouctfetch();
   const value = await new Promise((resolve)=>{
              loadcart(()=>{
                 resolve('value 3');
              }); // ✅ spelling fixed
     });
+
+
+
+
+
+   } catch(error) {
+    console.log('please try again')
+
+   }
+
+   
     renderordersummer();
     renderpaymetnfunction()
     

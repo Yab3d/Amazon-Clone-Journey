@@ -104,10 +104,14 @@ export function loadprouctfetch(){
 
 console.log('load products');
 
+  }).catch(()=>{
+     console.log('please try again');
+
   });
   return promise;
   
 }
+
 /*
 loadprouctfetch().then(()=>{
   console.log('next step');
@@ -129,6 +133,10 @@ export function loadproducts(fun){
 
 console.log('load products');
 fun();
+ });
+
+ xhr.addEventListener('error',(error)=>{
+  console.log('please try again');
  });
  xhr.open('GET','https://supersimplebackend.dev/products');
  xhr.send();
