@@ -2,6 +2,7 @@ import { cart } from "../../data/cart.js";
 import { grtproduct } from "../../data/products.js";
 import { getdelivery } from "../deliveryoptions.js";
 import { formatcurrency } from "../utils/many.js";
+import { addorder, orders } from "../../data/orders.js";
 
 export function renderpaymetnfunction() {
   let productpricecents = 0;
@@ -46,10 +47,34 @@ export function renderpaymetnfunction() {
             <div class="payment-summary-money">$${formatcurrency(totalcents)}</div>
           </div>
 
-          <button class="place-order-button button-primary">
+          <button class="place-order-button button-primary js-place-order">
             Place your order
           </button>`;
           document.querySelector(".js-payment-summary").innerHTML = paymentsymmaryhtml; 
+
+          document.querySelector('.js-place-order').addEventListener('click',async()=>{
+
+            try{
+                  const response = await fetch('https://supersimplebackend.dev/orders',{
+              method:'POST',
+              headers:{
+                'content-Type':'application/json'
+              },
+              body:JSON.stringify({
+                cart:cart
+              })
+
+            })
+            const order =await response.json();
+            addorder(order);
+
+            }
+            catch(error){
+             console.log('uexoted')
+              
+            }
+            window.location.href = 'orders.html';
+          });
 
 }
  
