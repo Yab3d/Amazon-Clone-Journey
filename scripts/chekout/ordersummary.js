@@ -15,9 +15,9 @@ export function renderordersummer() {
     const deliveryoptionId = cartItem.deliveryoptionId;
     const deliveryoption = getdelivery(deliveryoptionId);
 
-    // Fallback if no delivery option found
+
     if (!deliveryoption) {
-      // Use a default delivery option (e.g., the first one)
+
       deliveryoption = deliveryoptions[0];
     }
 
@@ -25,9 +25,8 @@ export function renderordersummer() {
     const deliverydate = today.add(deliveryoption.deliverydays, "days");
     const datestring = deliverydate.format("dddd, MMMM D");
     cartsummaryHTML += ` <div class="cart-item-container
-    js-cart-item-container js-cart-item-container-${
-      matchingproduct.id
-    }">
+    js-cart-item-container js-cart-item-container-${matchingproduct.id
+      }">
             <div class="delivery-date js-delivery-option">Delivery date:${datestring}</div>
 
             <div class="cart-item-details-grid">
@@ -42,15 +41,13 @@ export function renderordersummer() {
                 </div>
                 <div class="product-price">${matchingproduct.getprice()}</div>
                 <div class="product-quantity js-product-quantity-${matchingproduct.id}"> 
-                  <span> Quantity: <span class="quantity-label">${
-                    cartItem.quantity 
-                  }</span> </span>
+                  <span> Quantity: <span class="quantity-label">${cartItem.quantity
+      }</span> </span>
                   <span class="update-quantity-link link-primary">
                     Update
                   </span>
-                  <span class="delete-quantity-link link-primary js-delete-link js-delete-link-${matchingproduct.id}" data-product-id="${
-                    matchingproduct.id
-                  }">
+                  <span class="delete-quantity-link link-primary js-delete-link js-delete-link-${matchingproduct.id}" data-product-id="${matchingproduct.id
+      }">
                     Delete
                   </span>
                 </div>
